@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --honey: #ffbe4d;
+  --fadehoney: #ffe9bb;
+  --card: #ffffff;
+  --cream: #ffefe4;
+  --caramel: #642714;
+  --darkbg: #000000;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-honey: var(--honey);
+  --color-fadehoney: var(--fadehoney);
+  --color-card: var(--card);
+  --color-cream: var(--cream);
+  --color-caramel: var(--caramel);
+  --color-darkbg: var(--darkbg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(
+    --font-mitr,
+    "Mitr",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial
+  );
+}
+
+@keyframes button-hover-bounce {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+button:hover {
+  animation: button-hover-bounce 0.2s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:hover {
+    animation: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--honey);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--caramel);
 }
